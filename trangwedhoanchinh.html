@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nông Sản Sạch Đất Sen Hồng</title>
+    <style>
+        /* Thiết lập màu sắc chủ đạo */
+        :root {
+            --vang-nen: #f3a316;
+            --xanh-dam: #0e4d1d;
+            --xanh-nhe: #1a6d2b;
+            --trang: #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        header {
+            background-color: var(--vang-nen);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            color: var(--xanh-dam);
+            margin: 0;
+            font-size: 2.5em;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-weight: bold;
+            color: var(--xanh-dam);
+        }
+
+        nav {
+            background-color: var(--xanh-dam);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--xanh-nhe);
+            color: var(--vang-nen);
+        }
+
+        section {
+            display: none; /* Ẩn tất cả các phần mặc định */
+            padding: 50px 10% ;
+            animation: fadeIn 0.5s;
+        }
+
+        #trangchu {
+            display: block;
+        }
+
+        section:target {
+            display: block;
+        }
+
+        section:target ~ #trangchu {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 { color: var(--xanh-dam); border-left: 5px solid var(--vang-nen); padding-left: 10px; }
+
+        /* Bảng giá */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th { background-color: var(--xanh-dam); color: white; padding: 12px; }
+        table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+
+        /* Card sản phẩm */
+        .product-container { display: flex; gap: 20px; justify-content: space-around; flex-wrap: wrap; }
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 30%;
+            text-align: center;
+            padding: 15px;
+            background: white;
+        }
+        .product-card img { width: 100%; border-radius: 5px; }
+        .btn-mua { background: var(--xanh-nhe); color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; display: inline-block; margin-top: 10px; }
+
+        /* Form đặt hàng */
+        .form-order { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .form-order input, .form-order select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+        .btn-submit { background: var(--xanh-dam); color: white; border: none; width: 100%; padding: 15px; cursor: pointer; }
+
+        /* Team */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; }
+        .team-member img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--xanh-dam); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NÔNG SẢN SẠCH ĐẤT SEN HỒNG</h1>
+        <p>Hạt sen Đồng Tháp</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#trangchu">Trang chủ</a></li>
+            <li><a href="#banggia">Bảng giá</a></li>
+            <li><a href="#sanpham">Sản phẩm chế biến</a></li>
+            <li><a href="#lienhe">Liên hệ đặt hàng</a></li>
+            <li><a href="#nhom">Thông tin nhóm</a></li>
+        </ul>
+    </nav>
+
+    <section id="trangchu">
+        <h2>VỀ CHÚNG TÔI</h2>
+        <p>Chào mừng đến với vùng trồng sen Đồng Tháp. Nơi đây nổi tiếng với các sản phẩm từ Sen Hồng đạt chuẩn OCOP, được trồng theo quy trình VietGAP an toàn.</p>
+        <img src="anhsen.jpg" alt="Cánh đồng sen" style="width:100%; border-radius:10px;">
+        <p style="text-align:center; font-style: italic; font-size: 0.8em;">@Dự án học tập Tin học 12 - THPT Cao Lãnh 1</p>
+    </section>
+
+    <section id="banggia">
+        <h2>SẢN PHẨM & BẢNG GIÁ</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá niêm yết</th>
+                    <th>Ghi chú</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Sen sấy</td><td>50.000vnđ</td><td>Gói 200g</td></tr>
+                <tr><td>2</td><td>Sữa sen</td><td>30.000vnđ</td><td>Chai 330ml</td></tr>
+                <tr><td>3</td><td>Trà nhụy sen</td><td>80.000vnđ</td><td>Hộp cao cấp</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <section id="sanpham">
+        <h2>SẢN PHẨM TỪ SEN</h2>
+        <div class="product-container">
+            <div class="product-card">
+                <img src="sensay.jpg" alt="Sen sấy">
+                <h3>Sen sấy</h3>
+                <p>Hạt sen sấy giòn, thơm ngon, giàu dinh dưỡng.</p>
+                <p><strong>50.000vnđ</strong></p>
+                <a href="#lienhe" class="btn-mua">Mua ngay</a>
+            </div>
+            <div class="product-card">
+                <img src="suasen.jpg" alt="Sữa sen">
+                <h3>Sữa sen</h3>
+                <p>Sữa sen nguyên chất, thanh mát, hỗ trợ ngủ ngon.</p>
+                <p><strong>30.000vnđ</strong></p>
+                <a href="#lienhe" class="btn-mua">Mua ngay</a>
+            </div>
+            <div class="product-card">
+                <img src="tranhuysen.jpg" alt="Trà nhụy sen">
+                <h3>Trà nhụy sen</h3>
+                <p>Trà nhụy sen thơm dịu, giúp thư giãn tinh thần.</p>
+                <p><strong>80.000vnđ</strong></p>
+                <a href="#lienhe" class="btn-mua">Mua ngay</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="lienhe">
+        <h2>ĐẶT MUA TRỰC TUYẾN</h2>
+        <div class="form-order">
+            <p style="text-align:center">Vui lòng điền thông tin để chúng tôi giao hàng tận nơi:</p>
+            <label>Họ và tên - Địa chỉ</label>
+            <input type="text" placeholder="Nhập tên và địa chỉ của bạn...">
+            <label>Chọn loại sản phẩm</label>
+            <select>
+                <option>Sen sấy</option>
+                <option>Sữa sen</option>
+                <option>Trà nhụy sen</option>
+            </select>
+            <label>Số lượng sản phẩm</label>
+            <input type="number" value="1">
+            <button class="btn-submit">GỬI ĐƠN HÀNG</button>
+        </div>
+    </section>
+
+    <section id="nhom">
+        <h2>THÔNG TIN NHÓM THỰC HIỆN</h2>
+        <h3 style="text-align:center">NHÓM SÁNG TẠO NỘI DUNG</h3>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="NVT1.jpg" alt="PM">
+                <p><strong>Nguyễn Văn Trường</strong><br><small>Trưởng dự án (PM)</small></p>
+            </div>
+            <div class="team-member">
+                <img src="TVL.jpg" alt="PM">
+                <p><strong>Trần Văn Lẹ</strong><br><small>Đại diện Thuyết trình</small></p>
+            </div>
+            <div class="team-member">
+                <img src="TTQ.jpg" alt="PM">
+                <p><strong>Trần Thành Quan</strong><br><small>Trưởng Kỹ thuật (HTML)</small></p>
+            </div>
+            <div class="team-member">
+                <img src="NTTN.jpg" alt="Coder">
+                <p><strong>Nguyễn Thị Thanh Ngoan</strong><br><small>Lập trình viên (Coder)</small></p>
+            </div>
+            <div class="team-member">
+                <img src="TTNH.jpg" alt="PM">
+                <p><strong>Trần Thị Ngọc Hân</strong><br><small>Thiết kế Giao diện (CSS)</small></p>
+            </div>
+            <div class="team-member">
+                <img src="ĐTNT.jpg" alt="PM">
+                <p><strong>Đỗ Thị Ngọc Trúc</strong><br><small>Trưởng Nội dung</small></p>
+            </div>
+            <div class="team-member">
+                <img src="NVT.jpg" alt="PM">
+                <p><strong>Nguyễn Văn Thắng</strong><br><small>Chuyên viên Thông tin</small></p>
+            </div>
+            <div class="team-member">
+                <img src="LTB.jpg" alt="PM">
+                <p><strong>Lâm Thái Bảo</strong><br><small>Chuyên viên Quảng cáo</small></p>
+            </div>
+            <div class="team-member">
+                <img src="ĐTKM.jpg" alt="PM">
+                <p><strong>Đặng Thị Kiều My</strong><br><small>Nhiếp ảnh gia</small></p>
+            </div>
+            <div class="team-member">
+                <img src="NTHV.jpg" alt="PM">
+                <p><strong>Nguyễn Thị Hồng Vân</strong><br><small>Biên tập Video & Logo</small></p>
+            </div>
+
+            </div>
+    </section>
+
+    <script>
+        const links = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                sections.forEach(s => s.style.display = 'none');
+                const targetId = link.getAttribute('href').substring(1);
+                document.getElementById(targetId).style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
